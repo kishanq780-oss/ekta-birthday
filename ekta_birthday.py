@@ -151,7 +151,9 @@ const captions=[
  'The journey from 2nd class to 12th class has been a whole collection of growing up, learning and laughing. The next chapters are waiting, and I hope they are every bit as bright and beautiful for you.'
 ];
 async function beginSurprise(){
- try{
+ try{const music = new Audio('/music/WhatsApp%20Audio%202026-12-28%20at%201.52.30%20PM%20(1).mpeg');
+music.loop = true;
+music.play();
   const r=await fetch('/api/photos');
   const data=await r.json();
   photos=data.files||[];
