@@ -321,7 +321,9 @@ def upload():
 
 @app.get("/uploads/<path:filename>")
 def uploaded_file(filename):
-    return send_from_directory(UPLOADS, filename)
+    return send_from_directory(UPLOADS, filename)@app.get("/music/<path:filename>")
+def music_file(filename):
+    return send_from_directory(BASE / "music", filename, mimetype="audio/mpeg")
 
 def local_ip():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
